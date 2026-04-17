@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <!-- Isme animations aur design sab include hai -->
+    <style>
+        body {
+            margin: 0;
+            background: #000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden;
+        }
+        .container {
+            text-align: center;
+            color: white;
+            z-index: 1;
+        }
+        h1 {
+            font-size: 3.5rem;
+            color: #ff69b4;
+            text-shadow: 0 0 20px #ff69b4;
+            margin: 0;
+            animation: glow 1.5s ease-in-out infinite alternate;
+        }
+        p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #fff;
+        }
+        .btn {
+            margin-top: 30px;
+            padding: 15px 30px;
+            background: #ff69b4;
+            border: none;
+            color: white;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.4);
+        }
+        @keyframes glow {
+            from { transform: scale(1); }
+            to { transform: scale(1.05); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Happy Birthday! 🎂</h1>
+        <p>Wishing you a magical day filled with love and laughter.</p>
+        <button class="btn" onclick="celebrate()">Click for Surprise! 🎉</button>
+    </div>
+
+    <!-- Confetti Library -->
+    <script src="https://jsdelivr.net"></script>
+    <script>
+        function celebrate() {
+            var duration = 5 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) {
+              return Math.random() * (max - min) + min;
+            }
+
+            var interval = setInterval(function() {
+              var timeLeft = animationEnd - Date.now();
+              if (timeLeft <= 0) { return clearInterval(interval); }
+              var particleCount = 50 * (timeLeft / duration);
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+              confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+        }
+        // Auto start on load
+        window.onload = celebrate;
+    </script>
+</body>
+</html>
